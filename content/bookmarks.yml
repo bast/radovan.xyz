@@ -85,6 +85,14 @@ sections:
         text: Ticketing software
       - url: http://hintjens.com/blog:107
         text: Ten Steps to Better Public Speaking
+  - name: Cryptography
+    links:
+      - url: https://blog.cloudflare.com/a-relatively-easy-to-understand-primer-on-elliptic-curve-cryptography/
+        text: A Primer on Elliptic Curve Cryptography
+      - url: https://keymaterial.net/2023/09/01/learning-but-with-errors/
+        text: Learning, but with Errors
+      - url: https://blog.cloudflare.com/lattice-crypto-primer/
+        text: A beginner's guide to lattice cryptography
   - name: Data
     links:
       - url: http://openrefine.org
