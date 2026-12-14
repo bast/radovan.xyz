@@ -6,13 +6,13 @@ description = "A tour of interfacing Fortran with Rust through a C interface"
 social_media_image = "blog/fortran-calling-rust/typewriter.png"
 +++
 
-{% figure(path="/blog/fortran-calling-rust/typewriter.png",
-          alt="Screenshot of an early draft which looks like written on typewriter",
-          width=600) %}
+{% <figure path="/blog/fortran-calling-rust/typewriter.png"
+          alt="Screenshot of an early draft which looks like written on typewriter"
+          width={600}> %}
 Screenshot of an early draft. Maybe writing it on a typewriter would have made
 the blog post shorter.  This image is created using the wonderful
 [OverType](https://uniqcode.com/typewriter/).
-{% end %}
+{% </figure> %}
 
 
 <!-- toc -->
@@ -26,13 +26,13 @@ modern Fortran are data structures like a hash table (dictionary) or a
 vector/list (dynamic array) or a set. These are standard in many other
 languages.
 
-{% margin_note_right() %}
+{% <margin_note_right> %}
 Often I feel there is too much focus on potential speed when comparing
 languages.
 
 Neither Rust nor Fortran guarantee that your code will be fast.  It is possible
 to write slow or unmaintainable code in any language.
-{% end %}
+{% </margin_note_right> %}
 
 What I like about Rust is the tooling, the type safety, the memory safety,
 thread safety, and the ecosystem. Rust code can also be really fast and so can
@@ -67,10 +67,10 @@ Let's start with a relatively simple example. On the Rust side I will create
 few functions that can add numbers and return a single value. On the Fortran
 side I will call these functions.
 
-{% margin_note_right() %}
+{% <margin_note_right> %}
 You might prefer to compile the Rust code into `build/` instead of
 `rust/target/`. Further below I will show how that can be done.
-{% end %}
+{% </margin_note_right> %}
 
 All examples in this post will use this directory structure:
 ```txt,hl_lines=4 5 10
@@ -91,41 +91,41 @@ Let's start with the Rust code (`rust/src/lib.rs`).
 The first two functions sum two numbers. The third function sums the elements
 of an array:
 ```rust
-{{ include_code(path="content/blog/fortran-calling-rust/simple/rust/src/lib.rs") }}
+{{ <include_code path="content/blog/fortran-calling-rust/simple/rust/src/lib.rs" /> }}
 ```
 
-{% margin_note_right() %}
+{% <margin_note_right> %}
 Rust does not need to know about the Fortran side. We ask it to create C-compatible
 interfaces with the `pub extern "C"` and `#[unsafe(no_mangle)]` attributes.
-{% end %}
+{% </margin_note_right> %}
 
 We should also inspect the `Cargo.toml` file. The highlighted line is important to
 get a C-compatible dynamic library:
 ```toml,hl_lines=7
-{{ include_code(path="content/blog/fortran-calling-rust/simple/rust/Cargo.toml") }}
+{{ <include_code path="content/blog/fortran-calling-rust/simple/rust/Cargo.toml" /> }}
 ```
 
-{% margin_note_left() %}
+{% <margin_note_left> %}
 Fortran does not know that it will be calling Rust. It thinks it is talking to
 C.
 
 I am not sure about the highlighted line. Maybe `c_size_t` would be more
 correct here but then I would have to use `interger(8)` on the Fortran side.
-{% end %}
+{% </margin_note_left> %}
 
 Now let us look at the Fortran interface file (`interface.f90`):
 ```f90,hl_lines=25
-{{ include_code(path="content/blog/fortran-calling-rust/simple/interface.f90") }}
+{{ <include_code path="content/blog/fortran-calling-rust/simple/interface.f90" /> }}
 ```
 
 Here is `example.f90` which uses the Rust code via the interface:
 ```f90
-{{ include_code(path="content/blog/fortran-calling-rust/simple/example.f90") }}
+{{ <include_code path="content/blog/fortran-calling-rust/simple/example.f90" /> }}
 ```
 
 Finally, the `CMakeLists.txt` file:
 ```cmake
-{{ include_code(path="content/blog/fortran-calling-rust/simple/CMakeLists.txt") }}
+{{ <include_code path="content/blog/fortran-calling-rust/simple/CMakeLists.txt" /> }}
 ```
 
 I compile the Rust part separately:
@@ -135,10 +135,10 @@ $ cargo build --release
 $ cd ..
 ```
 
-{% margin_note_right() %}
+{% <margin_note_right> %}
 Yes, there is a more portable way to configure and build a CMake project but my
 muscle memory is trained to build this way.
-{% end %}
+{% </margin_note_right> %}
 
 This is how I compile the Fortran part:
 ```bash
@@ -171,10 +171,10 @@ pub unsafe extern "C" fn sum_integer_array(data: *const i32, size: usize) -> i32
 }
 ```
 
-{% margin_note_right() %}
+{% <margin_note_right> %}
 In this case both languages use the same name. It is possible to bind a Fortran
 interface to a C function (exported from Rust) with a different name.
-{% end %}
+{% </margin_note_right> %}
 
 On the Fortran side we used `bind(c)` to bind this to a C function with the same
 name:
@@ -203,33 +203,33 @@ side since the Rust code is dynamically linked.
 
 Here we will take it one step further and modify arrays on the Rust side.
 
-{% margin_note_right() %}
+{% <margin_note_right> %}
 The allocation and deallocation of memory is managed by Fortran. It would
 be possible to allocate Rust-side and return a pointer to Fortran but I find
 it easier to let Fortran manage the memory for arrays used in Fortran.
-{% end %}
+{% </margin_note_right> %}
 
 This is the Rust code (`rust/src/lib.rs`):
 ```rust
-{{ include_code(path="content/blog/fortran-calling-rust/arrays/rust/src/lib.rs") }}
+{{ <include_code path="content/blog/fortran-calling-rust/arrays/rust/src/lib.rs" /> }}
 ```
 
-{% margin_note_right() %}
+{% <margin_note_right> %}
 No surprises here.
-{% end %}
+{% </margin_note_right> %}
 
 This is the interface (`interface.f90`):
 ```f90
-{{ include_code(path="content/blog/fortran-calling-rust/arrays/interface.f90") }}
+{{ <include_code path="content/blog/fortran-calling-rust/arrays/interface.f90" /> }}
 ```
 
-{% margin_note_right() %}
+{% <margin_note_right> %}
 The two interesting calls are highlighted.
-{% end %}
+{% </margin_note_right> %}
 
 Finally, the Fortran code (`example.f90`):
 ```f90,hl_lines=18 35
-{{ include_code(path="content/blog/fortran-calling-rust/arrays/example.f90") }}
+{{ <include_code path="content/blog/fortran-calling-rust/arrays/example.f90" /> }}
 ```
 
 To get the same order of elements in the 2D array on the Rust and Fortran side,
@@ -255,39 +255,39 @@ after modification:          30
 
 ## Maintaining a context on the Rust side
 
-{% margin_note_right() %}
+{% <margin_note_right> %}
 In my real-world case I wanted to initialize a priority queue once and then
 query it a million times.
-{% end %}
+{% </margin_note_right> %}
 
 In the next example I wanted to initialize/allocate some data in Rust once,
 then query the code many times, and finalize/deallocate at the end:
 ```f90
-{{ include_code(path="content/blog/fortran-calling-rust/context/example.f90") }}
+{{ <include_code path="content/blog/fortran-calling-rust/context/example.f90" /> }}
 ```
 
 This is the interface (`interface.f90`):
 ```f90
-{{ include_code(path="content/blog/fortran-calling-rust/context/interface.f90") }}
+{{ <include_code path="content/blog/fortran-calling-rust/context/interface.f90" /> }}
 ```
 
 On the Rust side I achieved this by using [once_cell
 crate](https://crates.io/crates/once_cell) which will hold the context/state
 across the queries:
 ```toml,hl_lines=10
-{{ include_code(path="content/blog/fortran-calling-rust/context/rust/Cargo.toml") }}
+{{ <include_code path="content/blog/fortran-calling-rust/context/rust/Cargo.toml" /> }}
 ```
 
-{% margin_note_right() %}
+{% <margin_note_right> %}
 The `struct State` holds the context/state and the code makes sure that I can
 only have one instance of it at a time.
 
 Later I will show examples where we can maintain multiple contexts.
-{% end %}
+{% </margin_note_right> %}
 
 This is the Rust code (`rust/src/lib.rs`):
 ```rust
-{{ include_code(path="content/blog/fortran-calling-rust/context/rust/src/lib.rs") }}
+{{ <include_code path="content/blog/fortran-calling-rust/context/rust/src/lib.rs" /> }}
 ```
 
 
@@ -297,28 +297,28 @@ In the next example I want to be able to allocate and hold some data structures
 on the Rust side, and then query and modify them from Fortran. And I want to be
 able to have more than one instance of these data structures.
 
-{% margin_note_left() %}
+{% <margin_note_left> %}
 HashMap is one of those data structures that I miss most in Fortran.
-{% end %}
+{% </margin_note_left> %}
 
-{% margin_note_right() %}
+{% <margin_note_right> %}
 In the Rust code example I was lazy writing the actual safety notices.
-{% end %}
+{% </margin_note_right> %}
 
 The example data structure will be a HashMap but we can imagine something more
 involved (`rust/src/lib.rs`):
 ```rust
-{{ include_code(path="content/blog/fortran-calling-rust/hashmap/rust/src/lib.rs") }}
+{{ <include_code path="content/blog/fortran-calling-rust/hashmap/rust/src/lib.rs" /> }}
 ```
 
 This is the interface (`interface.f90`):
 ```f90
-{{ include_code(path="content/blog/fortran-calling-rust/hashmap/interface.f90") }}
+{{ <include_code path="content/blog/fortran-calling-rust/hashmap/interface.f90" /> }}
 ```
 
 And here the example Fortran code (`example.f90`):
 ```f90
-{{ include_code(path="content/blog/fortran-calling-rust/hashmap/example.f90") }}
+{{ <include_code path="content/blog/fortran-calling-rust/hashmap/example.f90" /> }}
 ```
 
 
@@ -327,20 +327,20 @@ And here the example Fortran code (`example.f90`):
 Having the `c_ptr` exposed on the Fortran side looks a bit awkward. Also notice
 that we are passing the context as an argument to every function.
 
-{% margin_note_right() %}
+{% <margin_note_right> %}
 In other languages the `%` symbol would often be a dot.
-{% end %}
+{% </margin_note_right> %}
 
 We can try to make this more ergonomic by hiding the `c_ptr` and make the hash table
 behave more like we interact with such data structures in Rust:
 ```f90
-{{ include_code(path="content/blog/fortran-calling-rust/hashmap-as-type/example.f90") }}
+{{ <include_code path="content/blog/fortran-calling-rust/hashmap-as-type/example.f90" /> }}
 ```
 
 To implement this **we don't need to change anything on the Rust side**.  The
 necessary changes are highlighted in the interface file (`interface.f90`):
 ```f90,hl_lines=7-14 41-73
-{{ include_code(path="content/blog/fortran-calling-rust/hashmap-as-type/interface.f90") }}
+{{ <include_code path="content/blog/fortran-calling-rust/hashmap-as-type/interface.f90" /> }}
 ```
 
 Nice! And of course many more improvements are possible but now we have the

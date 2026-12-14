@@ -1,7 +1,7 @@
 name: Build/deploy website
 
 env:
-  ZOLA_VERSION: "0.22.1"
+  ZOLA_VERSION: "0.23.6"
   CNAME: "radovan.xyz"
 
 on:

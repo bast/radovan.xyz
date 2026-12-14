@@ -1,5 +1,3 @@
-{% import "macros.html" as macros %}
-
 {% extends "base.html" %}
 
 {% block social_media_image %}
@@ -29,7 +27,8 @@
 
     <hr>
 
-    {{ page.content | replace(from="<!-- toc -->", to=macros::toc(page=page)) | safe }}
+    {% set toc_html %}{{ <toc page={page} /> }}{% endset %}
+    {{ page.content | safe | replace(from="<!-- toc -->", to=toc_html) }}
 
   </article>
 </div>

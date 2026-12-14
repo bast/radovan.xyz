@@ -3,7 +3,7 @@
   <head>
     <link rel="shortcut icon" href="{{ get_url(path="img/favicon.ico") }}">
 
-    {% if page.title %}
+    {% if page?.title %}
       <title>{{ page.title }}</title>
       <meta property="og:title" content="{{ page.title }}" />
     {% else %}
@@ -11,7 +11,7 @@
       <meta property="og:title" content="{{ config.title }}" />
     {% endif %}
 
-    {% if page.description %}
+    {% if page?.description %}
       <meta property="og:description" content="{{ page.description }}" />
     {% endif %}
 

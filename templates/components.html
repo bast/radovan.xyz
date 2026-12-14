@@ -1,4 +1,4 @@
-{% macro toc(page) %}
+{% component toc(page) %}
   {% if page.toc %}
     <ul>
       {% for h1 in page.toc %}
@@ -17,9 +17,9 @@
       {% endfor %}
     </ul>
   {% endif %}
-{% endmacro toc %}
+{% endcomponent toc %}
 
-{% macro projects(data, count) %}
+{% component projects(data, count) %}
   {% for project in data %}
     {% if loop.index <= count %}
       <div class="uk-margin-bottom">
@@ -61,9 +61,9 @@
       </div>
     {% endif %}
   {% endfor %}
-{% endmacro toc %}
+{% endcomponent projects %}
 
-{% macro list(data, heading) %}
+{% component list(data, heading) %}
   <table class="uk-table uk-table-small uk-table-justify">
     <tr>
       <td></td>
@@ -86,4 +86,31 @@
       </tr>
     {% endfor %}
   </table>
-{% endmacro list %}
+{% endcomponent list %}
+
+{% component figure(path, width, alt) %}
+{% set image = resize_image(path=path, width=width, op="fit_width") %}
+
+<figure class="uk-thumbnail uk-thumbnail-expand">
+  <img src="{{ image.url }}" alt="{{ alt }}">
+  <figcaption class="uk-text-small fig_caption">
+    {{ body | markdown | safe }}
+  </figcaption>
+</figure>
+{% endcomponent figure %}
+
+{% component margin_note_left() %}
+<span class="aside_left">
+  {{ body | markdown | safe }}
+</span>
+{% endcomponent margin_note_left %}
+
+{% component margin_note_right() %}
+<span class="aside_right">
+  {{ body | markdown | safe }}
+</span>
+{% endcomponent margin_note_right %}
+
+{% component include_code(path) %}
+{% set content = load_data(path=path, format="plain") %}{{ content | trim | safe -}}
+{% endcomponent include_code %}
