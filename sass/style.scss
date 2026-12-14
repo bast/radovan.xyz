@@ -1,25 +1,161 @@
-// https://webaim.org/blog/wcag-2-0-and-link-colors/
-// https://github.com/uikit/uikit/blob/develop/src/scss/variables-theme.scss
-$global-link-color: #3366dd;
-$navbar-nav-item-color: #3366dd;
-$navbar-nav-item-hover-color: #cc0099;
-$iconnav-item-color: #3366dd;
-$iconnav-item-hover-color: #cc0099;
-$global-primary-background: #3366cc;
-$global-secondary-background: #993366;
-$base-code-color: #cc0099;
-$text-meta-color: #666666;
-$table-header-cell-color: #666666;
+// overrides on top of uikit from the jsdelivr cdn (see templates/base.html)
+// colors: https://webaim.org/blog/wcag-2-0-and-link-colors/
+// the former uikit sass variables are noted in each group
 
-// https://getuikit.com/docs/sass
-@import "../uikit/src/scss/variables-theme.scss";
-@import "../uikit/src/scss/mixins-theme.scss";
-@import "../uikit/src/scss/uikit-theme.scss";
-
+// markdown lists: same as .uk-list .uk-list-square
 .markdown ul {
-    @extend .uk-list;
-    @extend .uk-list-square;
+    padding: 0 0 0 30px;
+    list-style-type: square;
+}
 
+.markdown ul > * {
+    break-inside: avoid-column;
+}
+
+.markdown ul > * > :last-child {
+    margin-bottom: 0;
+}
+
+.markdown ul > :nth-child(n+2),
+.markdown ul > * > ul {
+    margin-top: 10px;
+}
+
+// links ($global-link-color)
+a,
+.uk-link {
+    color: #3366dd;
+}
+
+a.uk-link-heading:hover,
+.uk-link-heading a:hover,
+.uk-link-toggle:hover .uk-link-heading {
+    color: #3366cc;
+}
+
+// navbar and iconnav ($navbar-nav-item-*, $iconnav-item-*)
+.uk-navbar-nav > li > a,
+.uk-iconnav > * > a {
+    color: #3366dd;
+}
+
+.uk-navbar-nav > li:hover > a,
+.uk-navbar-nav > li > a[aria-expanded=true],
+.uk-iconnav > * > a:hover {
+    color: #cc0099;
+}
+
+// inline code ($base-code-color)
+:not(pre) > code,
+:not(pre) > kbd,
+:not(pre) > samp {
+    color: #cc0099;
+}
+
+// muted text and table headers ($text-meta-color, $table-header-cell-color)
+.uk-text-meta,
+.uk-text-meta > a,
+.uk-table th {
+    color: #666666;
+}
+
+// primary color ($global-primary-background)
+.uk-button-primary,
+.uk-section-primary,
+.uk-tile-primary,
+.uk-card-primary,
+.uk-card-badge,
+.uk-badge,
+.uk-label,
+.uk-background-primary,
+.uk-subnav-pill > .uk-active > a,
+.uk-radio:checked,
+.uk-checkbox:checked,
+.uk-checkbox:indeterminate {
+    background-color: #3366cc;
+}
+
+.uk-button-primary:hover {
+    background-color: #2e5cb8;
+}
+
+.uk-button-primary:active,
+.uk-button-primary.uk-active,
+.uk-radio:checked:focus,
+.uk-checkbox:checked:focus,
+.uk-checkbox:indeterminate:focus {
+    background-color: #2952a3;
+}
+
+.uk-card-primary.uk-card-hover:hover {
+    background-color: #3366cc;
+}
+
+.uk-progress::-webkit-progress-value,
+.uk-progress::-moz-progress-bar {
+    background-color: #3366cc;
+}
+
+.uk-alert-primary {
+    background: #d6e0f5;
+    color: #3366cc;
+}
+
+.uk-notification-message-primary,
+.uk-text-primary,
+.uk-list-primary > ::marker {
+    color: #3366cc !important;
+}
+
+.uk-text-background {
+    background-color: #3366cc;
+    background-image: linear-gradient(90deg, #3366cc 0%, #6633cc 100%);
+}
+
+.uk-input:focus,
+.uk-select:focus,
+.uk-textarea:focus,
+.uk-radio:focus,
+.uk-checkbox:focus,
+.uk-search-default .uk-search-input:focus,
+.uk-search-navbar .uk-search-input:focus,
+.uk-search-medium .uk-search-input:focus,
+.uk-search-large .uk-search-input:focus,
+.uk-tab > .uk-active > a {
+    border-color: #3366cc;
+}
+
+// secondary color ($global-secondary-background)
+.uk-button-secondary,
+.uk-section-secondary,
+.uk-tile-secondary,
+.uk-card-secondary,
+.uk-background-secondary,
+.uk-marker,
+.uk-offcanvas-bar {
+    background-color: #993366;
+}
+
+.uk-button-secondary:hover {
+    background-color: #862d59;
+}
+
+.uk-button-secondary:active,
+.uk-button-secondary.uk-active {
+    background-color: #73264d;
+}
+
+.uk-card-secondary.uk-card-hover:hover {
+    background-color: #993366;
+}
+
+.uk-overlay-primary {
+    background: rgba(153, 51, 102, 0.9);
+}
+
+.uk-text-secondary,
+.uk-list-secondary > ::marker {
+    color: #993366 !important;
 }
 
 .site-footer a {
