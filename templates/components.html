@@ -114,3 +114,9 @@
 {% component include_code(path) %}
 {% set content = load_data(path=path, format="plain") %}{{ content | trim | safe -}}
 {% endcomponent include_code %}
+
+{% component warning() %}
+<div class="uk-alert-danger" uk-alert>
+  {{ body | markdown | safe }}
+</div>
+{% endcomponent warning %}
